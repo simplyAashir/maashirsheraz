@@ -2,12 +2,71 @@
   "version": 1,
   "projects": [
     {
+      "id": "tripim-revisited",
+      "title": "TriPIM Revisited",
+      "year": "2026",
+      "summary": "Exact, high-performance triangle counting that re-examines a published processing-in-memory design on a regular multicore CPU.",
+      "role": "Two-person Parallel & Distributed Computing project: algorithm design, MPI engine, and benchmarking.",
+      "tags": [
+        "C++",
+        "MPI",
+        "OpenMP",
+        "AVX2 SIMD",
+        "HPC"
+      ],
+      "features": [
+        "Showed that the original paper's partitioned scheme misses 62.8–92.9% of triangles, and replaced it with a provably exact ownership rule (0 failures in 62,000+ checks).",
+        "Built a degree-ordered, row-major CSR layout with AVX2 and bitmap intersection kernels.",
+        "Added OpenMP cost-balanced scheduling and three MPI modes: replicated broadcast, host-planned scatter, and peer all-to-all exchange."
+      ],
+      "challenge": "Making partitioned counting exact without giving up the paper's storage model.",
+      "result": "50.5× faster on one thread and 11.8× scaling on 20 threads, with exact counts on SNAP graphs including com-LiveJournal.",
+      "image": "/projects/tripim-revisited.webp",
+      "imageAlt": "Bar chart of step-by-step speedup, from 18.3 seconds for the paper's design to 0.362 seconds on one thread",
+      "github": "https://github.com/simplyAashir/TriPIM-Revisited",
+      "demo": "",
+      "video": ""
+    },
+    {
+      "id": "cloudscale",
+      "title": "CloudScale",
+      "year": "2026",
+      "summary": "A private photo and document vault running on a multi-tier, highly available AWS architecture.",
+      "role": "Two-person Cloud Computing project: architecture, infrastructure as code, and backend.",
+      "tags": [
+        "AWS",
+        "Terraform",
+        "Python",
+        "Flask",
+        "PostgreSQL",
+        "Serverless"
+      ],
+      "features": [
+        "Defined the whole stack in Terraform: a VPC across two Availability Zones with public, application, and data tiers, an Application Load Balancer, and EC2 Auto Scaling.",
+        "Used CloudFront as the single HTTPS entry point, with direct-to-S3 uploads through presigned URLs and Cognito authentication.",
+        "Ran asynchronous processing with Lambda thumbnails, SQS workers with a dead-letter queue, and SNS notifications.",
+        "Secured it with KMS, Secrets Manager, SSM access without SSH, CloudWatch monitoring, and a budget guardrail."
+      ],
+      "challenge": "Keeping file bytes, metadata, and background jobs consistent across services while staying within budget.",
+      "result": "Deployed and demonstrated end to end. Expiring share links store only token hashes.",
+      "image": "/projects/cloudscale.webp",
+      "imageAlt": "CloudScale sign-in page for the personal photo and document vault",
+      "github": "https://github.com/simplyAashir/cloudscale",
+      "demo": "",
+      "video": ""
+    },
+    {
       "id": "download-manager",
       "title": "Download Manager",
       "year": "2026",
       "summary": "A free Windows desktop download manager with a browser companion and a public installer.",
       "role": "Personal software project: development, testing, Windows packaging, and release website.",
-      "tags": ["Electron", "React", "TypeScript", "Windows"],
+      "tags": [
+        "Electron",
+        "React",
+        "TypeScript",
+        "Windows"
+      ],
       "features": [
         "Built a download queue, progress tracking, and history with parallel connections for compatible servers.",
         "Added a Chrome and Edge companion extension for sending links to the desktop app.",
@@ -30,7 +89,10 @@
         "Built core game mechanics: player fire controls, centipede segmentation, and mushroom grids.",
         "Structured logic with functions, arrays, and pointer manipulation to ensure smooth execution."
       ],
-      "tags": ["C++", "SFML"],
+      "tags": [
+        "C++",
+        "SFML"
+      ],
       "github": "https://github.com/simplyAashir/Centipede-Game-Cpp-SFML",
       "demo": "",
       "id": "project-5",
@@ -51,7 +113,13 @@
         "Applied VLSM subnetting, DHCP services, NAT routing, and Access Control Lists (ACLs).",
         "Validated end-to-end connectivity, traffic flow, and security rules across all subnets."
       ],
-      "tags": ["Cisco Packet Tracer", "OSPF", "EIGRP", "RIP", "NAT"],
+      "tags": [
+        "Cisco Packet Tracer",
+        "OSPF",
+        "EIGRP",
+        "RIP",
+        "NAT"
+      ],
       "github": "https://github.com/simplyAashir/Cisco-Network-Simulation-Semester-Project",
       "demo": "",
       "id": "project-2",
@@ -71,7 +139,11 @@
         "Used SFML for a graphical window, sprites, keyboard input, and timed movement.",
         "Practiced separating state and rendering behavior into C++ classes."
       ],
-      "tags": ["C++", "OOP", "SFML"],
+      "tags": [
+        "C++",
+        "OOP",
+        "SFML"
+      ],
       "github": "https://github.com/simplyAashir/Game-Boy",
       "demo": "",
       "id": "project-3",
@@ -91,7 +163,13 @@
         "Used SQL Server to persist booking and venue records.",
         "Documented the design with use cases, class diagrams, and sequence diagrams."
       ],
-      "tags": ["Java", "JavaFX", "SQL Server", "UML", "SDA"],
+      "tags": [
+        "Java",
+        "JavaFX",
+        "SQL Server",
+        "UML",
+        "SDA"
+      ],
       "github": "https://github.com/simplyAashir/Event-Booking-System-Java",
       "demo": "",
       "id": "project-1",
@@ -111,7 +189,9 @@
         "Worked with keyboard input, movement, and game-state updates.",
         "Implemented color-matching and collision behavior."
       ],
-      "tags": ["x86 Assembly"],
+      "tags": [
+        "x86 Assembly"
+      ],
       "github": "",
       "demo": "",
       "id": "project-4",
@@ -131,7 +211,11 @@
         "Used synchronization primitives, including mutexes and semaphores, to coordinate shared resources.",
         "Explored concurrent execution and resource management."
       ],
-      "tags": ["C++", "Multithreading", "OS Concepts"],
+      "tags": [
+        "C++",
+        "Multithreading",
+        "OS Concepts"
+      ],
       "github": "",
       "demo": "",
       "id": "project-6",
@@ -152,7 +236,12 @@
         "Built PHP forms and reporting queries against SQL Server.",
         "Used XAMPP for local development and testing."
       ],
-      "tags": ["SQL Server", "PHP", "ER/EER", "XAMPP"],
+      "tags": [
+        "SQL Server",
+        "PHP",
+        "ER/EER",
+        "XAMPP"
+      ],
       "github": "",
       "demo": "",
       "id": "project-7",

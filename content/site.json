@@ -48,7 +48,10 @@
         "Developed familiarity with industry working practices and a professional team environment.",
         "Focused on supervised learning in Python and artificial intelligence."
       ],
-      "technologies": ["Python", "AI fundamentals"],
+      "technologies": [
+        "Python",
+        "AI fundamentals"
+      ],
       "certificate": "/certificates/mfsys-internship.webp"
     }
   ],
@@ -80,7 +83,12 @@
       "id": "desktop-games",
       "title": "Desktop & games",
       "description": "Hands-on project experience; Unity at an introductory level",
-      "items": ["SFML", "Java", "JavaFX", "Unity"]
+      "items": [
+        "SFML",
+        "Java",
+        "JavaFX",
+        "Unity"
+      ]
     },
     {
       "id": "data-cloud",
@@ -136,6 +144,26 @@
   ],
   "certifications": [
     {
+      "id": "aws-cloud-architecting",
+      "title": "AWS Academy Graduate – Cloud Architecting",
+      "issuer": "AWS Academy",
+      "date": "21 November 2026",
+      "kind": "Training badge",
+      "summary": "60-hour course on designing secure, scalable, and highly available architectures on AWS, with hands-on labs.",
+      "image": "/certificates/aws-cloud-architecting.webp",
+      "credential": "https://www.credly.com/badges/1df0b6f3-47bc-4a79-8325-5c62cc7a2966/public_url"
+    },
+    {
+      "id": "aws-cloud-foundations",
+      "title": "AWS Academy Graduate – Cloud Foundations",
+      "issuer": "AWS Academy",
+      "date": "3 October 2026",
+      "kind": "Training badge",
+      "summary": "20-hour course covering foundational cloud computing concepts and core AWS services.",
+      "image": "/certificates/aws-cloud-foundations-badge.webp",
+      "credential": "https://www.credly.com/badges/41b1dcf2-cf03-403c-bb70-9b9122e17c38/public_url"
+    },
+    {
       "id": "mfsys-internship",
       "title": "Internship completion",
       "issuer": "MFSYS Technologies (Pvt.) Ltd.",
@@ -154,16 +182,6 @@
       "summary": "Completed the Kaggle Learn Pandas course.",
       "image": "/certificates/kaggle-pandas.webp",
       "credential": "/certificates/kaggle-pandas.webp"
-    },
-    {
-      "id": "aws-cloud-foundations",
-      "title": "AWS Academy Cloud Foundations",
-      "issuer": "AWS Academy",
-      "date": "",
-      "kind": "Course completion",
-      "summary": "Completed foundational cloud computing coursework through AWS Academy.",
-      "image": "/certificates/aws-cloud-foundations.png",
-      "credential": "/certificates/aws-cloud-foundations.png"
     }
   ]
 }

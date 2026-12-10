@@ -136,7 +136,10 @@ test("site: owner reads all sections without provider credentials", async () => 
   mockStore();
   const result = await call(siteAdmin, { headers: await ownerHeaders() });
   assert.equal(result.status, 200);
-  assert.equal(result.data.content.certifications.length, 3);
+  assert.equal(
+    result.data.content.certifications.length,
+    siteSeed.certifications.length,
+  );
   assert.equal(result.data.revision, "rev-1");
   assert.ok(!JSON.stringify(result.data).includes("test-owner-token"));
 });
@@ -278,7 +281,10 @@ test("public site: invalid remote data does not replace validated fallback", asy
   globalThis.fetch = async () => response({ version: 1 });
   const result = await call(publicSite);
   assert.equal(result.status, 200);
-  assert.equal(result.data.content.certifications.length, 3);
+  assert.equal(
+    result.data.content.certifications.length,
+    siteSeed.certifications.length,
+  );
 });
 test("public site: writes are never accepted", async () =>
   assert.equal(
