@@ -1,7 +1,7 @@
 import seed from "../content/site.json" with { type: "json" };
 import { OWNER } from "../server/config.js";
 import { validateSite } from "../server/site.js";
-import { method, json, failure } from "../server/http.js";
+import { method, json, failure, PUBLIC_CACHE } from "../server/http.js";
 export default async function handler(req, res) {
   try {
     method(req, ["GET"]);
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     } catch {
       /* Keep the last deployed content available during an upstream outage. */
     }
-    json(res, 200, { content: validateSite(content) });
+    json(res, 200, { content: validateSite(content) }, PUBLIC_CACHE);
   } catch (error) {
     failure(res, error);
   }

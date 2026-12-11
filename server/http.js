@@ -4,13 +4,15 @@ export class HttpError extends Error {
     this.status = status;
   }
 }
-export function json(res, status, data) {
+export function json(res, status, data, cache = "no-store") {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Cache-Control", cache);
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.end(JSON.stringify(data));
 }
+export const PUBLIC_CACHE =
+  "public, max-age=0, s-maxage=300, stale-while-revalidate=600";
 export function redirect(res, location) {
   res.statusCode = 303;
   res.setHeader("Location", location);

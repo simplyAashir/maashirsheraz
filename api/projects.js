@@ -1,7 +1,7 @@
 import seed from "../content/projects.json" with { type: "json" };
 import { OWNER } from "../server/config.js";
 import { validateCollection } from "../server/projects.js";
-import { json, method, failure } from "../server/http.js";
+import { json, method, failure, PUBLIC_CACHE } from "../server/http.js";
 export default async function handler(req, res) {
   try {
     method(req, ["GET"]);
@@ -18,7 +18,12 @@ export default async function handler(req, res) {
     } catch {
       /* The last deployed content remains available during an upstream outage. */
     }
-    json(res, 200, { projects: validateCollection(collection).projects });
+    json(
+      res,
+      200,
+      { projects: validateCollection(collection).projects },
+      PUBLIC_CACHE,
+    );
   } catch (error) {
     failure(res, error);
   }
